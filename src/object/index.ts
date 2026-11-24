@@ -14,6 +14,8 @@ import type { Tree } from "./modules/tree";
 import type { Entries } from "./modules/entries";
 import type { FromEntries } from "./modules/fromEntries";
 import type { KeyOf } from "./modules/keyOf";
+import type { RequiredOnly } from "./modules/requiredOnly";
+import type { PartialOnly } from "./modules/partialOnly";
 
 /**
  * #### ✨ List of `ts-helper` object types ✨:
@@ -33,6 +35,8 @@ import type { KeyOf } from "./modules/keyOf";
  * - `Entries`
  * - `FromEntries`
  * - `Tree`
+ * - `RequiredOnly`
+ * - `PartialOnly`
  * ---------------------------
  * Do you have any ideas or recommendations for improvement?
  * #### Contact me!
@@ -59,6 +63,8 @@ export declare namespace Obj {
 		Tree,
 		Entries,
 		FromEntries,
+		RequiredOnly,
+		PartialOnly,
 	};
 }
 
@@ -79,6 +85,8 @@ export {
 	Tree,
 	Entries,
 	FromEntries,
+	RequiredOnly,
+	PartialOnly,
 };
 
 export * from "./functions";
