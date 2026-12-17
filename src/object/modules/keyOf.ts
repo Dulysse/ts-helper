@@ -1,3 +1,5 @@
+import type { Prettify } from "@/object";
+
 /**
  * - Get keys of `TObject` object by an optional filter `TValueLike` value, if value look like this `TValueLike` value, it will return this key else it will skip that key
  *
@@ -20,9 +22,12 @@
  *  | [my github](https://github.com/Dulysse)
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
-export declare type KeyOf<TObject extends object, TValueLike = unknown> = {
+export declare type KeyOf<
+	TObject extends object,
+	TValueLike = unknown,
+> = Prettify<{
 	[key in keyof TObject]: TObject[key] extends TValueLike ? key : never;
-}[keyof TObject];
+}>[keyof TObject];
 
 /**
  * - Get a tuple of an object's keys
