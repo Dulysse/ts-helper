@@ -41,13 +41,12 @@ declare interface TicTacToeDefaultRules {
  * ```tsx
  * import type { Lab } from "@dulysse1/ts-helper";
  *
- * type GAME = Lab.TicTacToe
+ * type TicTacToe = Lab.TicTacToe<[
  * //    ^?  "X, you won! 🎉"
- * <[
- *   ["X", "O", "X",]
- *   ["O", "X", "O",]
- *   ["O", "X", "X"]
- * ]>;
+ *		["X", "O", "X",],
+ *		["O", "X", "O",],
+ *		["O", "X", "X"]
+ *]>;
  * ```
  * ---------------------------
  * Do you have any questions about `TicTacToe` usage ?

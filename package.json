@@ -1,6 +1,6 @@
 {
 	"name": "@dulysse1/ts-helper",
-	"version": "1.4.10",
+	"version": "1.4.11",
 	"description": "A personal TypeScript playground to explore the limits of the type system and keep growing my knowledge ✨",
 	"files": [
 		"dist"
@@ -12,11 +12,11 @@
 	"scripts": {
 		"build": "tsup",
 		"format": "prettier . --write",
-		"lint": "npx eslint --fix .",
+		"lint": "eslint --fix .",
 		"prepublishOnly": "pnpm build",
 		"prepare": "husky",
 		"check-exports": "attw --pack . --ignore-rules cjs-resolves-to-esm",
-		"test:type": "npx tsc --project tsconfig.type-test.json --extendedDiagnostics",
+		"test:type": "tsc --project tsconfig.type-test.json --extendedDiagnostics",
 		"test": "vitest"
 	},
 	"keywords": [

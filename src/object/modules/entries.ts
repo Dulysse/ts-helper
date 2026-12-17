@@ -1,23 +1,4 @@
-import type { IsPrimitive } from "@/any";
-import type { KeyOf } from "@/object";
-import type { Equal } from "@/operator";
-import type { ToArray } from "@/union";
-
-declare type _EntriesTuple<
-	TObject extends object,
-	TKeys extends unknown[] = ToArray<KeyOf<TObject>>,
-> = {
-	[K in keyof TKeys]: TKeys[K] extends infer Key extends keyof TObject
-		? [Key, TObject[Key]]
-		: never;
-};
-
-declare type _Entries<TObject extends object> =
-	Equal<IsPrimitive<keyof TObject>, false> extends true
-		? _EntriesTuple<TObject>
-		: {
-				[K in NonNullable<keyof TObject>]: [K, TObject[K]];
-			}[keyof TObject][];
+import type { IsEqual } from "@/operator";
 
 /**
  * - Extract object entries as a union of `[key, value]` tuples
@@ -40,11 +21,11 @@ declare type _Entries<TObject extends object> =
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
 export declare type Entries<TObject extends object> =
-	Equal<TObject, object> extends true
-		? [PropertyKey, unknown][]
-		: [keyof TObject] extends [never]
-			? []
-			: _Entries<TObject>;
+	IsEqual<TObject, {}> extends true
+		? []
+		: {
+				[K in NonNullable<keyof TObject>]: [K, TObject[K]];
+			}[keyof TObject][];
 
 /**
  * - Extract object entries as a union of `[key, value]` tuples
@@ -64,6 +45,6 @@ export declare type Entries<TObject extends object> =
  *  | [my github](https://github.com/Dulysse)
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
-export function entries<const T extends object>(object: T): Entries<T> {
+export function entries<T extends object>(object: T): Entries<T> {
 	return Object.entries(object) as Entries<T>;
 }

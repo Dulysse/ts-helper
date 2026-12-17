@@ -7,6 +7,7 @@ import type { Prettify } from "./modules/prettify";
 import type { Rename } from "./modules/rename";
 import type { HasKey } from "./modules/hasKey";
 import type { Filter } from "./modules/filter";
+import type { FilterOut } from "./modules/filterOut";
 import type { Update } from "./modules/update";
 import type { Reversed } from "./modules/reversed";
 import type { Exclude } from "./modules/exclude";
@@ -16,6 +17,9 @@ import type { FromEntries } from "./modules/fromEntries";
 import type { KeyOf } from "./modules/keyOf";
 import type { RequiredOnly } from "./modules/requiredOnly";
 import type { PartialOnly } from "./modules/partialOnly";
+import type { Readable } from "./modules/readable";
+import type { AwaitedObject } from "./modules/awaited";
+import type { Size } from "./modules/size";
 
 /**
  * #### ✨ List of `ts-helper` object types ✨:
@@ -29,6 +33,7 @@ import type { PartialOnly } from "./modules/partialOnly";
  * - `Rename`
  * - `HasKey`
  * - `Filter`
+ * - `FilterOut`
  * - `Update`
  * - `Reversed`
  * - `Tree`
@@ -37,6 +42,9 @@ import type { PartialOnly } from "./modules/partialOnly";
  * - `Tree`
  * - `RequiredOnly`
  * - `PartialOnly`
+ * - `Readable`
+ * - `AwaitedObject`
+ * - `Size`
  * ---------------------------
  * Do you have any ideas or recommendations for improvement?
  * #### Contact me!
@@ -57,6 +65,7 @@ export declare namespace Obj {
 		Rename,
 		HasKey,
 		Filter,
+		FilterOut,
 		Update,
 		Reversed,
 		Exclude,
@@ -65,6 +74,9 @@ export declare namespace Obj {
 		FromEntries,
 		RequiredOnly,
 		PartialOnly,
+		Readable,
+		AwaitedObject,
+		Size,
 	};
 }
 
@@ -79,6 +91,7 @@ export {
 	Rename,
 	HasKey,
 	Filter,
+	FilterOut,
 	Update,
 	Reversed,
 	Exclude,
@@ -87,6 +100,9 @@ export {
 	FromEntries,
 	RequiredOnly,
 	PartialOnly,
+	Readable,
+	AwaitedObject,
+	Size,
 };
 
 export * from "./functions";

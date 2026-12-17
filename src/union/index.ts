@@ -7,6 +7,7 @@ import type { IsUnion } from "./modules/isUnion";
 import type { Through } from "./modules/through";
 import type { Has } from "./modules/has";
 import type { OneOf } from "./modules/oneOf";
+import type { MaybePromise } from "./modules/maybePromise";
 
 /**
  * #### ✨ List of `ts-helper` union types ✨:
@@ -19,6 +20,7 @@ import type { OneOf } from "./modules/oneOf";
  * - `Through`
  * - `Has`
  * - `OneOf`
+ * - `MaybePromise`
  * ---------------------------
  * Do you have any ideas or recommendations for improvement?
  * #### Contact me!
@@ -28,7 +30,29 @@ import type { OneOf } from "./modules/oneOf";
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
 export declare namespace Union {
-	export { Last, Exclude, ToArray, Count, First, IsUnion, Through, Has, OneOf };
+	export {
+		Last,
+		Exclude,
+		ToArray,
+		Count,
+		First,
+		IsUnion,
+		Through,
+		Has,
+		OneOf,
+		MaybePromise,
+	};
 }
 
-export { Last, Exclude, ToArray, Count, First, IsUnion, Through, Has, OneOf };
+export {
+	Last,
+	Exclude,
+	ToArray,
+	Count,
+	First,
+	IsUnion,
+	Through,
+	Has,
+	OneOf,
+	MaybePromise,
+};

@@ -1,6 +1,6 @@
 ![https://raw.githubusercontent.com/Dulysse/ts-helper/refs/heads/main/assets/logo.svg](https://raw.githubusercontent.com/Dulysse/ts-helper/refs/heads/main/assets/logo.svg)
 
-# 🛠 ts-helper 🛠
+# 🛠 [ts-helper](https://www.typescriptlang.org/play/?#code/JYWwDg9gTgLgBAbzgFQKYGcYBo4QEYBWOmUOMAnmKnAIIB25Zl1NUpcFVcAQlACZMuAYQA2AQ3TpB1ADJi80uADkAriEUB5QprCKAyjHadqAVTrAIdOAF84AMygQQcAEQABPipHlJqAIwA9DDoALQAFqgiVFAuANwAUPEBAXAhacomALLcAKIASnqpaYnGcACSdADGUKggqHTwALzKagB0FdW19TAAPACsAHwJyXCjcAB6APwlzHAAIqiddQ1wzaogrQtL3f1DSSljUzNcAOI1YjCoUKstG2eoF1f9OADMeyOH0-GlMhAA7lcbutWr8AVAei8cINhgdRkdvrN7o8oDkAI5AtpIy4o1HPODQ-ZjCZfH7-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-emJ6AAA0j3hOAAASBALdbB-GgCIPgufIZ6HXNfVPhhOv17Ox0jp0uMwAHVzzDsD037vfBJ0uAAJcd9fBg9coZ1RB4n+ISoeoXAF+nBXqAVf3Ur7X+zYdVwA32Mn-Pwmjf02z6n6TO5TT29ofdZM2hc+1Yrr7+mtkd++ArtNngSofAHU9OLXwZPZij8y0K0bRvEP8x9SgJ8HhwwZ9UAqAfJF8UMUoC0HJHlQADBWFH9wcx4QB0DYA-xRgl9wDZhUDDVcEg8SCQUQCl9RgiCuASDMCSD8C4BqDXBa9TFEdMCUdF9Ig8J3URBaDqB-9gMHt2Ug9hCLx8VuCo84AN8v92ZZCBC4AhC6AytMDCsngpDeDd4r46AhAwgRJ04Xg25atxk9CDChoJREVkCMwYYwB9CC4rhgBKhMDbD7C1BHDKg-UAB9RZHGJjOvRYOBTAgIyoOBJjE-efLLTAiI1ALLU2EIPAEIEBXeTeCZKZDuGZKwutV8MwGgSoefFYQA3I-InYO5MQOwUfPdIQRxSIao-SBgiAaouoEQOohfaghQvdXSdAMTFoiQafJvE9Lono1oiPHg5fSvL-PdcuUWPAVoho6Y+QEYzQiATvCYxQk9PQB2MWVAOYwAjYrYnYvo0YqPVY1fSYpjG2UI4AKIwAy44Aa4tLQlGgDzC47o+4wSbZW4t44AD4hfZ4yGO44AKzFw74qzPcPoHAF0K2CpaIXYpQpvMnbMK4JY-xHIGQGQDQRQ1kakKAOEsQ9AHEpYwgq2U8JUBveE9NVkUk++FweMF4RQ--ezYrIPJk8EbxPwPAWyFIqPAEPgMw0ydOP1H7DzLIjRbVeAMTZouEkgVoJSJo2ovo7lFwNnYAFSfXGQizduagelXpS4C0FWJSM5Gor8VolwUNawrVSwRldAA46UpvJSTYsQbY1opU-xMYuAU4tfc07I8NWgJQONWqWKcAEQJw7kegEHcM9oYM0MmAAra2BgVtBgTUcMnoP2K2GQIsaMA2SM7EzM38ZYxQrRUAbkNUeXKGcgAxYs3UZXLzLHMcdkbAks-kRMis4URs3UGFbeZbNqOAGQGgbgL3Ogpw5AUME9dUOQPAcHYc0ciAStUVZAmgv6HAcgJpGQywAAQjgEAB4NwASP2XBnU1cXA-p3VMT2ZjysAfVbUXBTzXBzzXBTzLyXVrz3U7yjyPN4gaUMwBNVYwwvQbgJzWhvyV4vQUZ+UABIQlVod1KC9mGC1wOClwBCpCjzWVCCxC6CjC2CzC+CjCn1NC5CrCwinCoi9CvCyC7C9Cs8ii5Cp1fC6ik8+irCsiyi4i1it8kimi2VT830oQPsvQQoQMnIz5ATEgFQVCK6ZjcQSQQCq0g6cSlXX1FuSlPhR86xcVSJNuf1VpU+e3G7T5CoTASsefG4AyuPKoVAZAZgHoEwYS2SjGcS7s1bbgaNJQOYQc6gXgSsP-cgQuQeG4YwCAJmXgPgTrHy-uEQZGAAciLzwGjD2kir8LrNMH0twWCtaE8sVhtCUtcA+SuDKHOKSvKHQBsryr4AyovFSv4E1HKrVmspSvZlyqgHyrH19OQByBd3jTQEwE2AwGqGAFWm5QPJcB-E2VVEsFwCZlq23ymqcKQlQHGTABqFtitO5gPK6pgHaF6GBBGr-EAjjGAlsgGEhIGG5TVVlSJHWs2p6G2o-CRn-A9DjBCC9ACEOrdFtBTGkECpQAwA2o0BUA2rZBoH4pOrOrWp+qupuvzNRPRMxKOpOSMGYC+sur+o2pghoDKBkBBtlVDXiEuoWG6LHgGqGr0MWAlj+AiG32uDEHhrgFVK1N7C7A7GnHegiGuBUXQFWouvBrKC2raB7E7Eij5ybD6xpkRqZmRv+o8iBr0CxrBu6p5uur5vbAFr3B40GBFs+vFvBpRtaDRoxtlo1SAA) 🛠
 
 <i>A personal TypeScript playground for exploring the limits of TypeScript's type system and sharpening my skills. ✨</i>
 
@@ -59,9 +59,9 @@ This shows the exports currently provided from the `src/` directory.
 
 - Num: [Increment](#num-increment), [Decrement](#num-decrement), [Greater](#num-greater), [Lower](#num-lower), [GreaterEq](#num-greatereq), [LowerEq](#num-lowereq), [IsPositive](#num-ispositive), [IsNegative](#num-isnegative), [Add](#num-add), [Subtract](#num-subtract), [Opposite](#num-opposite), [Range](#num-range), [Between](#num-between), [IsZero](#num-iszero), [Multiply](#num-multiply), [Divide](#num-divide), [Eval](#num-eval), [Factorial](#num-factorial), [Modulo](#num-modulo), [Power](#num-power), [IsFloat](#num-isfloat), [Compare](#num-compare), [Comparators](#num-comparators), [ParseInt](#num-parseint), [ParseFloat](#num-parsefloat), [IsEven](#num-iseven), [IsOdd](#num-isodd), [IsInteger](#num-isinteger), [Abs](#num-abs)
 - Op: [Equal](#op-equal), [Satisfy](#op-satisfy), [And](#op-and), [Or](#op-or), [Not](#op-not), [Xor](#op-xor), [AndAll](#op-andall), [OrAll](#op-orall), [If](#op-if), [Fallback](#op-fallback), [IsEqual](#op-isequal), [IsAssignable](#op-isassignable)
-- Obj: [Merge](#obj-merge), [KeyOf](#obj-keyof), [Intersection](#obj-intersection), [Omit](#obj-omit), [Partial](#obj-partial), [Required](#obj-required), [PartialOnly](#obj-partial-only), [RequiredOnly](#obj-required-only), [Prettify](#obj-prettify), [Rename](#obj-rename), [HasKey](#obj-haskey), [Filter](#obj-filter), [Update](#obj-update), [Reversed](#obj-reversed), [Exclude](#obj-exclude), [Tree](#obj-tree), [Entries](#obj-entries)[FromEntries](#obj-from-entries)
+- Obj: [Merge](#obj-merge), [KeyOf](#obj-keyof), [Intersection](#obj-intersection), [Omit](#obj-omit), [Partial](#obj-partial), [Required](#obj-required), [PartialOnly](#obj-partial-only), [RequiredOnly](#obj-required-only), [Prettify](#obj-prettify), [Rename](#obj-rename), [HasKey](#obj-haskey), [Filter](#obj-filter), [FilterOut](#obj-filterout), [Update](#obj-update), [Reversed](#obj-reversed), [Exclude](#obj-exclude), [Tree](#obj-tree), [Entries](#obj-entries), [FromEntries](#obj-from-entries), [Readable](#obj-readable), [AwaitedObject](#obj-awaited-object), [Size](#obj-size-type), [reversed](#obj-reversed-function), [size](#obj-size), [awaited](#obj-awaited), [hasProperty](#obj-has-property), [hasValue](#obj-has-value), [satisfy](#obj-satisfy)
 - Arr: [IsTuple](#arr-istuple), [Reverse](#arr-reverse), [Readable](#arr-readable), [Length](#arr-length), [At](#arr-at), [ToUnion](#arr-tounion), [IsReadonly](#arr-isreadonly), [Includes](#arr-includes), [Join](#arr-join), [First](#arr-first), [Last](#arr-last), [Count](#arr-count), [Concat](#arr-concat), [Flat](#arr-flat), [Fill](#arr-fill), [FillRange](#arr-fillrange), [Filter](#arr-filter), [Zip](#arr-zip), [Unique](#arr-unique), [Map](#arr-map), [Infer](#arr-infer), [Some](#arr-some), [IndexOf](#arr-indexof)
-- Union: [Last](#union-last), [Exclude](#union-exclude), [ToArray](#union-toarray), [Count](#union-count), [First](#union-first), [IsUnion](#union-isunion), [Through](#union-through), [Has](#union-has), [OneOf](#union-oneof)
+- Union: [Last](#union-last), [Exclude](#union-exclude), [ToArray](#union-toarray), [Count](#union-count), [First](#union-first), [IsUnion](#union-isunion), [Through](#union-through), [Has](#union-has), [OneOf](#union-oneof), [MaybePromise](#union-maybepromise)
 - Str: [IsExactString](#str-isexactstring), [ContainExactString](#str-containexactstring), [Split](#str-split), [Width](#str-width), [Replace](#str-replace), [ReplaceAll](#str-replaceall), [PlacedAt](#str-placedat), [Reversed](#str-reversed), [Repeat](#str-repeat), [TrimStart](#str-trimstart), [TrimEnd](#str-trimend), [Trim](#str-trim), [Count](#str-count), [Includes](#str-includes), [Infer](#str-infer), [Alphanumeric](#str-alphanumeric), [Special](#str-special), [ReplaceMap](#str-replacemap), [UnAccent](#str-unaccent), [ToCamelCase](#str-tocamelcase), [ToPascalCase](#str-topascalcase), [ToKebabCase](#str-tokebabcase), [ToSnakeCase](#str-tosnakecase), [AsciiMap](#str-asciimap), [AsciiCode](#str-asciicode), [AsciiRange](#str-asciirange), [IsUpperCase](#str-isuppercase), [IsLowerCase](#str-islowercase), [IsDigit](#str-isdigit), [Filter](#str-filter)
 - Any: [Implicit](#any-implicit), [IsAny](#any-isany), [IsLiteral](#any-isliteral), [PrimitiveOf](#any-primitiveof), [IsPrimitive](#any-isprimitive)
 - Lab: [TicTacToe](#lab-tictactoe), [Connect4](#lab-connect4)
@@ -582,6 +582,24 @@ import type { Obj } from "@dulysse1/ts-helper";
 type A = Obj.Filter<{ a: string; b: number; c: boolean }, string | number>; // { a: string; b: number }
 ```
 
+<a id="obj-filterout"></a>
+
+- Remove properties whose value types satisfy a condition; use `"deep"` to apply recursively
+
+```tsx
+import type { Obj } from "@dulysse1/ts-helper";
+
+type A = Obj.FilterOut<{ a: string; b: number; c: boolean }, string>;
+// { b: number; c: boolean }
+
+type B = Obj.FilterOut<
+	{ user: { name: string; age: number }; active: boolean },
+	string,
+	"deep"
+>;
+// { user: { age: number }; active: boolean }
+```
+
 <a id="obj-update"></a>
 
 - Update the value type of an existing key
@@ -629,13 +647,130 @@ type A = Obj.Tree<{ user: { name: string } }>; // { user: { name: string } }
 ```tsx
 import { type Obj, obj } from "@dulysse1/ts-helper";
 
-type A = Obj.Entries<{ a: string; b: number }>; // [["a", string], ["b", number]]
+type A = Obj.Entries<{ a: string; b: number }>; // ["a" | "b", string | number][]
 
 const a = obj.entries({
 	id: 11,
 	name: "Diego",
 	age: 43,
-}); // TYPED [["id", 11], ["name", "Diego"], ["age", 43]]
+}); // TYPED ["id" | "name" | "age", 11 | "Diego" | 43][]
+```
+
+<a id="obj-readable"></a>
+
+- Remove `readonly` from every property in an object type
+
+```tsx
+import type { Obj } from "@dulysse1/ts-helper";
+
+type User = Obj.Readable<Readonly<{ name: "Ada"; age: 37 }>>;
+// { name: "Ada"; age: 37 }
+```
+
+<a id="obj-awaited-object"></a>
+
+- Resolve promise-valued properties in an object type
+
+```tsx
+import type { Obj } from "@dulysse1/ts-helper";
+
+type User = Obj.AwaitedObject<{
+	name: Promise<"Ada">;
+	age: Promise<number>;
+}>;
+// { name: "Ada"; age: number }
+```
+
+<a id="obj-size-type"></a>
+
+- Get the number of keys in an object type
+
+```tsx
+import type { Obj } from "@dulysse1/ts-helper";
+
+type A = Obj.Size<{ a: string; b: number; c: boolean; d: string }>; // 4
+type B = Obj.Size<{}>; // 0
+type C = Obj.Size<object>; // number
+type D = Obj.Size<{ a?: string }>; // number
+```
+
+<a id="obj-reversed-function"></a>
+
+- Reverse an object's values into keys (only string, number, and symbol values are included)
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const lookup = obj.reversed({ name: "Ada", age: 37, active: true });
+// { Ada: "name", 37: "age" }
+```
+
+<a id="obj-size"></a>
+
+- Count an object's own keys, optionally filtering its values
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const count = obj.size({ name: "Ada", age: 37 }); // 2
+const strings = obj.size(
+	{ name: "Ada", age: 37 },
+	value => typeof value === "string",
+); // 1
+```
+
+<a id="obj-awaited"></a>
+
+- Resolve promise-valued properties and preserve direct values
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const user = await obj.awaited({
+	name: Promise.resolve("Ada"),
+	age: 37,
+}); // { name: "Ada", age: 37 }
+```
+
+<a id="obj-has-property"></a>
+
+- Check for an own property and narrow a key to the object's keys
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const user = { name: "Ada", age: 37 };
+const key: string = "name";
+if (obj.hasProperty(user, key)) {
+	// key is "name" | "age"
+}
+```
+
+<a id="obj-has-value"></a>
+
+- Check whether an object contains a value and narrow to its property value union
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const user = { name: "Ada", age: 37 };
+const value: unknown = 37;
+if (obj.hasValue(user, value)) {
+	// value is "Ada" | 37
+}
+```
+
+<a id="obj-satisfy"></a>
+
+- Check that an object recursively matches a shape
+
+```tsx
+import { obj } from "@dulysse1/ts-helper";
+
+const value: Record<string, unknown> = { user: { name: "Ada", age: 37 } };
+if (obj.satisfy(value, { user: { name: "Ada" } })) {
+	// The value satisfies the nested shape.
+}
 ```
 
 <a id="obj-from-entries"></a>
@@ -719,8 +854,8 @@ type A = Str.ReplaceAll<"coucou", "c", "x">; // "xouxou"
 ```tsx
 import type { Str } from "@dulysse1/ts-helper";
 
-type A = Str.IsExactString<"hello", "hello">; // true
-type B = Str.IsExactString<"hello", "world">; // false
+type A = Str.IsExactString<string>; // true
+type B = Str.IsExactString<"hello">; // false
 ```
 
 <a id="str-split"></a>
@@ -740,7 +875,7 @@ type A = Str.Split<"coucou">; // ["c", "o", "u", "c", "o", "u"]
 ```tsx
 import type { Str } from "@dulysse1/ts-helper";
 
-type A = Str.ContainExactString<"hello world", "world">; // true
+type A = Str.ContainExactString<`hello  ${string} world`>; // true
 ```
 
 <a id="str-width"></a>
@@ -776,12 +911,12 @@ type A = Str.ReplaceAll<"coucou", "c", "x">; // "xouxou"
 
 <a id="str-placedat"></a>
 
-- Insert a string at a specific index
+- Get the string character at a specific index
 
 ```tsx
 import type { Str } from "@dulysse1/ts-helper";
 
-type A = Str.PlacedAt<"abcd", "X", 2>; // "abXd"
+type A = Str.PlacedAt<"abcd", 2>; // "b"
 ```
 
 <a id="str-reversed"></a>
@@ -836,12 +971,12 @@ type A = Str.Trim<"  hello  ">; // "hello"
 
 <a id="str-count"></a>
 
-- Count the number of characters in a string
+- Count the number of occurence of a character in a string
 
 ```tsx
 import type { Str } from "@dulysse1/ts-helper";
 
-type A = Str.Count<"hello">; // 5
+type A = Str.Count<"hello", "l">; // 2
 ```
 
 <a id="str-includes"></a>
@@ -1190,7 +1325,7 @@ type A = Arr.Last<[10, 20, 30]>; // 30
 ```tsx
 import type { Arr } from "@dulysse1/ts-helper";
 
-type A = Arr.Count<[1, 2, 3]>; // 3
+type A = Arr.Count<[1, 2, 3, 1], 1>; // 2
 ```
 
 <a id="arr-concat"></a>
@@ -1276,12 +1411,17 @@ type A = Arr.Map<[1, 2, 3], string>; // ["1", "2", "3"]
 
 <a id="arr-infer"></a>
 
-- Infer a tuple based on a complex pattern
+- Infer tuple validity based on rules
 
 ```tsx
 import type { Arr } from "@dulysse1/ts-helper";
 
-type A = Arr.Infer<[1, 2, 3], number>; // [number, number, number]
+type A = Arr.Infer<
+	[1, 2, 3],
+	{
+		maxLength: 4;
+	}
+>; // [1, 2, 3]
 ```
 
 <a id="arr-some"></a>
@@ -1291,7 +1431,7 @@ type A = Arr.Infer<[1, 2, 3], number>; // [number, number, number]
 ```tsx
 import type { Arr } from "@dulysse1/ts-helper";
 
-type A = Arr.Some<[false, true, false]>; // true
+type A = Arr.Some<[false, true, false], "false">; // false
 ```
 
 <a id="arr-indexof"></a>
@@ -1491,6 +1631,17 @@ import type { Union } from "@dulysse1/ts-helper";
 type A = Union.OneOf<
 	[{ type: "text"; text: string }, { type: "image"; src: string }]
 >;
+```
+
+<a id="union-maybepromise"></a>
+
+- Represent a value that may be provided directly or through a promise
+
+```tsx
+import type { MaybePromise } from "@dulysse1/ts-helper/union";
+
+const direct: MaybePromise<string> = "hello";
+const deferred: MaybePromise<number> = Promise.resolve(42);
 ```
 
 <a id="operator"></a>
@@ -1715,15 +1866,24 @@ type UserInstance = InstanceType<UserCtor>; // { name: string; age: number }
 ```tsx
 import type { Lab } from "@dulysse1/ts-helper";
 
-type Game = Lab.TicTacToe<[[0, 0, 0], [0, 0, 0], [0, 0, 0]]>;
-
-type AnotherGame = Lab.Connect4<
+type TicTacToe = Lab.TicTacToe<
 	[
-		[0, 0, 0, 0, 0, 0, 0],
-		[0, 0, 0, 0, 0, 0, 0],
-		[0, 0, 0, 0, 0, 0, 0],
-		[0, 0, 0, 0, 0, 0, 0],
-		[0, 0, 0, 0, 0, 0, 0],
+		//    ^?  "X, you won! 🎉"
+		["X", "O", "X"],
+		["O", "X", "O"],
+		["O", "X", "X"],
+	]
+>;
+
+type Connect4 = Lab.Connect4<
+	[
+		//    ^? " 🕹️ Player 'O' it's your turn. 🕹️ "
+		[".", ".", ".", ".", ".", ".", "."],
+		[".", ".", ".", ".", ".", ".", "."],
+		[".", ".", ".", ".", ".", ".", "."],
+		[".", ".", ".", "X", ".", ".", "."],
+		[".", ".", ".", "O", ".", ".", "."],
+		[".", ".", ".", "X", ".", ".", "."],
 	]
 >;
 ```

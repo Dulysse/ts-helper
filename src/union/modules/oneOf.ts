@@ -1,9 +1,9 @@
+import { Prettify } from "@/object";
+
 type AllKeys<T> = T extends unknown ? keyof T : never;
 
-type Simplify<T> = { [Key in keyof T]: T[Key] };
-
 type AddMissingKeys<Variant, AllVariants> = Variant extends object
-	? Simplify<
+	? Prettify<
 			Variant & {
 				[Key in Exclude<AllKeys<AllVariants>, keyof Variant>]: never;
 			}

@@ -2,11 +2,26 @@ import type { Prettify } from "@/object";
 import type { ObjectMode } from "@/object/utils";
 import type { And, IsEqual, Satisfy } from "@/operator";
 
+declare type UpdateObjectOptions = {
+	/**
+	 * The object operator mode
+	 * - `flat`: do not apply changes for sub-objects
+	 * - `deep`: apply changes recursively inside the object
+	 * @default 'flat'
+	 */
+	mode: ObjectMode;
+	/**
+	 * Wheter the default value should be kept
+	 * @default false
+	 */
+	keepDefaultValue: boolean;
+};
+
 /**
- * - Update a property in an object type `TObject` from `Key` to `NewValue`
+ * - Update a property in an object type `TObject` from `TKey` to `TNewValue`
  * @template TObject - The object type to update a property in.
- * @template Key - The property key to update.
- * @template NewValue - The new property type to use.
+ * @template TKey - The property key to update.
+ * @template TNewValue - The new property type to use.
  * @template TMode - The object operator mode
  * - `flat`: do not apply changes for sub-objects
  * - `deep`: apply changes recursively inside the object
@@ -37,16 +52,22 @@ import type { And, IsEqual, Satisfy } from "@/operator";
  */
 export declare type Update<
 	TObject extends object,
-	Key extends PropertyKey,
-	NewValue,
-	TMode extends ObjectMode = "flat",
+	TKey extends PropertyKey,
+	TNewValue,
+	TOption extends UpdateObjectOptions = {
+		mode: "flat";
+		keepDefaultValue: false;
+	},
 > = Prettify<{
-	[key in keyof TObject]: key extends Key
-		? NewValue
+	[key in keyof TObject]: key extends TKey
+		? {
+				true: TNewValue | TObject[key];
+				false: TNewValue;
+			}[`${TOption["keepDefaultValue"]}`]
 		: And<
 					TObject[key] extends object ? true : false,
-					IsEqual<TMode, "deep">
+					IsEqual<TOption["mode"], "deep">
 			  > extends true
-			? Update<Satisfy<TObject[key], object>, Key, NewValue, TMode>
+			? Update<Satisfy<TObject[key], object>, TKey, TNewValue, TOption>
 			: TObject[key];
 }>;

@@ -25,9 +25,25 @@ it("type tests pass for this module", () => {
 				{ user: { name: string; age: number }; age: boolean },
 				"age",
 				string,
-				"deep"
+				{
+					mode: "deep";
+					keepDefaultValue: false;
+				}
 			>,
 			{ user: { name: string; age: string }; age: string },
+			typeof Test.Out.PASS
+		>(),
+		Test.It<
+			Update<
+				{ user: { name: string; age: number }; age: boolean },
+				"user",
+				{},
+				{
+					mode: "flat";
+					keepDefaultValue: true;
+				}
+			>,
+			{ user: { name: string; age: number } | {}; age: boolean },
 			typeof Test.Out.PASS
 		>(),
 	);
