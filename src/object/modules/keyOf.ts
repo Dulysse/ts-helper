@@ -47,6 +47,6 @@ export declare type KeyOf<
  *  | [my github](https://github.com/Dulysse)
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
-export function keys<const T extends object>(object: T): KeyOf<T>[] {
-	return Object.keys(object) as KeyOf<T>[];
+export function keys<const T extends object>(object: T): (keyof T)[] {
+	return Object.keys(object) as (keyof T)[];
 }

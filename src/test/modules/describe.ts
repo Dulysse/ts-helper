@@ -1,18 +1,7 @@
-import type { FillRange } from "@/array";
 import type { Infer } from "@/string";
 import type { InferStringRules } from "@/string/modules/infer";
-import { Out } from "@/test";
-import { Branded } from "@/brand";
-
-/**
- * The `minimal` amount of test for {@link DescribeFn}.
- */
-declare type MIN_TEST = 1;
-
-/**
- * The `maximal` amount of test for {@link DescribeFn}.
- */
-declare type MAX_TEST = 20;
+import type { Out } from "@/test";
+import type { Branded } from "@/brand";
 
 /**
  * The default rules for the `describe` function.
@@ -34,6 +23,8 @@ declare type DefaultDescribeRules = {
 	 */
 	alphanumeric: false;
 };
+
+type DescribeFnReturnType = Branded<void, "DescribeFn">;
 
 /**
  * - the `describe` function for unit tests allow you to test a function with multiple test.
@@ -63,9 +54,7 @@ export declare function DescribeFn<
 	TDescription extends string = string,
 >(
 	description: Infer<TDescription, TRules>,
-	...test: FillRange<MIN_TEST, MAX_TEST, Out.PASS> | [DescribeFnReturnType]
+	...test: Out.PASS[] | [DescribeFnReturnType]
 ): DescribeFnReturnType;
-
-type DescribeFnReturnType = Branded<void, "DescribeFn">;
 
 export const Describe = (() => {}) as unknown as typeof DescribeFn;

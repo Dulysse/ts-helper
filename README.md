@@ -71,6 +71,96 @@ This shows the exports currently provided from the `src/` directory.
 
 ### Examples
 
+### Concrete examples of usage
+
+You can resolve an object with promises using the `awaited` utility type. This run a `Promise.all` in parallel and return the resolved values in an object with the same keys.
+Here is an example of usage:
+
+```tsx
+import { db } from "./db";
+import { awaited } from "@dulysse1/ts-helper/object";
+
+async function getUserData() {
+	return awaited({
+		user: db.getUserById(1),
+		posts: db.getPostsByUserId(1),
+		count: db.getPostCountByUserId(1),
+	});
+}
+
+const data = await getUserData(); // { user: User; posts: Post[]; count: number }
+```
+
+You can also infer the type of an object with index check using the `hasProperty` utility type. Here is an example of usage:
+
+```tsx
+import { hasProperty } from "@dulysse1/ts-helper/object";
+
+interface User {
+	name: string;
+	age: number;
+}
+
+function issue(obj: User, unknownKey: unknown) {
+	return obj[unknownKey as keyof User]; // ❌ Unsafe access, could throw an error at runtime
+}
+
+function fixed(obj: User, unknownKey: unknown) {
+	if (hasProperty(obj, unknownKey)) {
+		return obj[unknownKey]; // ✅ Safe access, TypeScript knows that 'unknownKey' is a valid key of 'User'
+	}
+
+	// fallback with the code you want to execute when the key does not exist
+	throw new Error(`Property ${unknownKey} does not exist on User`);
+}
+```
+
+You can nest the `entries` and `fromEntries` utility types to convert an object to an array of entries and back to an object and keep the type inference. Here is an example of usage:
+
+```tsx
+import { db, type WhereInput } from "./db";
+import { entries, fromEntries, awaited } from "@dulysse1/ts-helper/object";
+
+// create a map of entity conditions for filtering data
+const entityConditions = <const>{
+	posts: {
+		where: {
+			isPublished: true,
+		},
+	},
+	users: {
+		where: {
+			isActive: true,
+		},
+	},
+	comments: {
+		where: {
+			isApproved: true,
+		},
+	},
+} satisfies Record<keyof db, WhereInput>;
+
+// with native JS type inference is losted
+const countsNative = Object.fromEntries(
+	Object.entries(entityConditions).map(([entity, condition]) => [
+		entity,
+		db[entity].count(condition),
+	])
+) // { [k: string]: Promise<number> } ❌
+
+
+
+// ✨ with ts-helper utilities we keep the output type safe and inferred ✨
+const counts = await awaited(
+	fromEntries(
+		entries(entityConditions).map(([entity, condition]) => [
+			entity,
+			db[entity].count(condition),
+		])
+	)
+) // { posts: number; users: number; comments: number } ✅
+```
+
 <a id="test"></a>
 
 <a id="test-describe"></a>

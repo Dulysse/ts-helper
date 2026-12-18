@@ -1,10 +1,17 @@
-import type { Add, Multiply, Divide, Subtract, Factorial } from "@/numeric";
+import type {
+	Add,
+	Multiply,
+	Divide,
+	Subtract,
+	Factorial,
+	Power,
+} from "@/numeric";
 import type { Satisfy } from "@/operator";
 import type { ReplaceAll, Reversed } from "@/string";
 import type { ToArray } from "@/union";
 import type { Digit } from "@/string/utils";
 
-declare type PriorityOperator = "*" | "/";
+declare type PriorityOperator = "**" | "*" | "/";
 declare type AdditiveOperator = "+" | "-";
 declare type Operator = PriorityOperator | AdditiveOperator;
 declare type Calculation = `${number}${Operator}${number}`;
@@ -27,6 +34,76 @@ declare type CheckCharacters<T extends string> =
 			? CheckCharacters<Tail>
 			: false
 		: true;
+
+declare type NormalizeUnaryPlus<
+	T extends string,
+	Previous extends string = "",
+> = T extends `${infer First}${infer Rest}`
+	? First extends "+"
+		? Previous extends PriorityOperator
+			? Rest extends `${infer Next}${infer _Tail}`
+				? Next extends Operator
+					? `${First}${NormalizeUnaryPlus<Rest, First>}`
+					: NormalizeUnaryPlus<Rest, Previous>
+				: `${First}${NormalizeUnaryPlus<Rest, First>}`
+			: `${First}${NormalizeUnaryPlus<Rest, First>}`
+		: `${First}${NormalizeUnaryPlus<Rest, First>}`
+	: "";
+
+declare type HasBalancedParentheses<
+	T extends string,
+	Depth extends unknown[] = [],
+> = T extends `${infer First}${infer Rest}`
+	? First extends "("
+		? HasBalancedParentheses<Rest, [unknown, ...Depth]>
+		: First extends ")"
+			? Depth extends [unknown, ...infer Remaining]
+				? HasBalancedParentheses<Rest, Remaining>
+				: false
+			: HasBalancedParentheses<Rest, Depth>
+	: Depth extends []
+		? true
+		: false;
+
+declare type HasEmptyParentheses<T extends string> =
+	T extends `${string}()${string}` ? true : false;
+
+declare type HasInvalidOperatorPair<T extends string> =
+	T extends `${infer First}${infer Rest}`
+		? First extends Operator
+			? Rest extends `${infer Next}${infer Tail}`
+				? Next extends Operator
+					? First extends "*"
+						? Next extends "*"
+							? Tail extends `${infer Following}${infer _After}`
+								? Following extends PriorityOperator
+									? true
+									: HasInvalidOperatorPair<Tail>
+								: HasInvalidOperatorPair<Tail>
+							: Next extends AdditiveOperator
+								? Tail extends `${infer Following}${infer _After}`
+									? Following extends Operator
+										? true
+										: HasInvalidOperatorPair<Rest>
+									: HasInvalidOperatorPair<Rest>
+								: true
+						: First extends PriorityOperator
+							? Next extends AdditiveOperator
+								? Tail extends `${infer Following}${infer _After}`
+									? Following extends Operator
+										? true
+										: HasInvalidOperatorPair<Rest>
+									: HasInvalidOperatorPair<Rest>
+								: true
+							: true
+					: HasInvalidOperatorPair<Rest>
+				: false
+			: HasInvalidOperatorPair<Rest>
+		: false;
+
+declare type Normalize<T extends string> = NormalizeUnaryPlus<
+	ReplaceAll<T, " ", "">
+>;
 
 declare type PickFirstNumber<T extends string> =
 	T extends `${infer Char}${infer Tail}`
@@ -74,16 +151,38 @@ declare type SuperElement<
 
 declare type Super<T> = SuperElement<Satisfy<ToArray<T>, string[]>>;
 
+declare type SplitLastPower<
+	T extends string,
+	Prefix extends string = "",
+> = T extends `${infer Head}**${infer Tail}`
+	? Tail extends `${string}**${string}`
+		? SplitLastPower<Tail, `${Prefix}${Head}**`>
+		: [`${Prefix}${Head}`, Tail]
+	: never;
+
+declare type RemoveFirstNumber<T extends string> =
+	T extends `${infer Char}${infer Tail}`
+		? Char extends Operator
+			? T
+			: RemoveFirstNumber<Tail>
+		: "";
+
+declare type RemoveLastNumber<T extends string> = Reversed<
+	RemoveFirstNumber<Reversed<T>>
+>;
+
 declare type Calculate<T extends string> =
-	T extends `${infer Head extends number}*${infer Tail extends number}`
-		? Multiply<Head, Tail>
-		: T extends `${infer Head extends number}/${infer Tail extends number}`
-			? Divide<Head, Tail>
-			: T extends `${infer Head extends number}+${infer Tail extends number}`
-				? Add<Head, Tail>
-				: T extends `${infer Head extends number}-${infer Tail extends number}`
-					? Subtract<Head, Tail>
-					: number;
+	T extends `${infer Head extends number}**${infer Tail extends number}`
+		? Power<Head, Tail>
+		: T extends `${infer Head extends number}*${infer Tail extends number}`
+			? Multiply<Head, Tail>
+			: T extends `${infer Head extends number}/${infer Tail extends number}`
+				? Divide<Head, Tail>
+				: T extends `${infer Head extends number}+${infer Tail extends number}`
+					? Add<Head, Tail>
+					: T extends `${infer Head extends number}-${infer Tail extends number}`
+						? Subtract<Head, Tail>
+						: number;
 
 declare type Evaluate<T extends string> =
 	T extends `${infer Head}(${infer Priority})${infer Tail}` // Check priority calculation
@@ -94,41 +193,60 @@ declare type Evaluate<T extends string> =
 					? Evaluate<`${_Head}${Factorial<N>}${Tail}`>
 					: EvaluationFailed
 				: EvaluationFailed
-			: T extends `-${Calculation}` // Check negative simple calculation
-				? Calculate<T>
-				: T extends `${Calculation}` // Check positive simple calculation
-					? Calculate<T>
-					: T extends `${infer Head}${PriorityOperator}${infer Tail}` // then, Check multiple calculation with priority operator "*" and "/"
-						? T extends `${Head}${infer Op}${Super<Tail>}`
-							? T extends `${infer _Head}${Op}${PickFirstNumber<Super<Tail>>}${infer _Rest}`
-								? T extends `${infer __Head}${PickLastNumber<_Head>}${Op}${PickFirstNumber<Super<Tail>>}${_Rest}`
-									? Evaluate<`${__Head}${Calculate<`${PickLastNumber<_Head>}${Op}${PickFirstNumber<Super<Tail>>}`>}${_Rest}`>
+			: T extends `${string}**${string}`
+				? SplitLastPower<T> extends [
+						infer Head extends string,
+						infer Tail extends string,
+					]
+					? PickLastNumber<Head> extends `${infer Base extends number}`
+						? [PickFirstNumber<Tail>] extends [never]
+							? EvaluationFailed
+							: PickFirstNumber<Tail> extends `${infer Exponent extends number}`
+								? Tail extends `${PickFirstNumber<Tail>}${infer Rest}`
+									? Evaluate<`${RemoveLastNumber<Head>}${Power<Base, Exponent>}${Rest}`>
 									: EvaluationFailed
 								: EvaluationFailed
+						: EvaluationFailed
+					: EvaluationFailed
+				: T extends `-${Calculation}` // Check negative simple calculation
+					? Calculate<T>
+					: T extends `-${infer _Number extends number}`
+						? T extends `${infer TResult extends number}`
+							? TResult
 							: EvaluationFailed
-						: T extends `-${infer Head}${AdditiveOperator}${infer Tail}` // finally resolve negative additional operators
-							? T extends `-${Head}${infer Op}${Super<Tail>}`
-								? T extends `-${infer _Head}${Op}${Super<Tail>}`
-									? T extends `-${_Head}${Op}${infer _Rest}`
-										? T extends `-${_Head}${Op}${PickFirstNumber<_Rest>}${infer __Rest}`
-											? Evaluate<`${Calculate<`-${_Head}${Op}${PickFirstNumber<_Rest>}`>}${__Rest}`>
+						: T extends `${Calculation}` // Check positive simple calculation
+							? Calculate<T>
+							: T extends `${infer Head}${PriorityOperator}${infer Tail}` // then, Check multiple calculation with priority operator "*" and "/"
+								? T extends `${Head}${infer Op}${Super<Tail>}`
+									? T extends `${infer _Head}${Op}${PickFirstNumber<Super<Tail>>}${infer _Rest}`
+										? T extends `${infer __Head}${PickLastNumber<_Head>}${Op}${PickFirstNumber<Super<Tail>>}${_Rest}`
+											? Evaluate<`${__Head}${Calculate<`${PickLastNumber<_Head>}${Op}${PickFirstNumber<Super<Tail>>}`>}${_Rest}`>
 											: EvaluationFailed
 										: EvaluationFailed
 									: EvaluationFailed
-								: EvaluationFailed
-							: T extends `${infer Head}${AdditiveOperator}${infer Tail}` // finally resolve positive additional operators
-								? T extends `${Head}${infer Op}${Super<Tail>}`
-									? T extends `${infer _Head}${Op}${Super<Tail>}`
-										? T extends `${_Head}${Op}${infer _Rest}`
-											? T extends `${_Head}${Op}${PickFirstNumber<_Rest>}${infer __Rest}`
-												? Evaluate<`${Calculate<`${_Head}${Op}${PickFirstNumber<_Rest>}`>}${__Rest}`>
+								: T extends `-${infer Head}${AdditiveOperator}${infer Tail}` // finally resolve negative additional operators
+									? T extends `-${Head}${infer Op}${Super<Tail>}`
+										? T extends `-${infer _Head}${Op}${Super<Tail>}`
+											? T extends `-${_Head}${Op}${infer _Rest}`
+												? T extends `-${_Head}${Op}${PickFirstNumber<_Rest>}${infer __Rest}`
+													? Evaluate<`${Calculate<`-${_Head}${Op}${PickFirstNumber<_Rest>}`>}${__Rest}`>
+													: EvaluationFailed
 												: EvaluationFailed
 											: EvaluationFailed
 										: EvaluationFailed
-									: EvaluationFailed
-								: T extends `${infer TResult extends number}`
-									? TResult
-									: EvaluationFailed;
+									: T extends `${infer Head}${AdditiveOperator}${infer Tail}` // finally resolve positive additional operators
+										? T extends `${Head}${infer Op}${Super<Tail>}`
+											? T extends `${infer _Head}${Op}${Super<Tail>}`
+												? T extends `${_Head}${Op}${infer _Rest}`
+													? T extends `${_Head}${Op}${PickFirstNumber<_Rest>}${infer __Rest}`
+														? Evaluate<`${Calculate<`${_Head}${Op}${PickFirstNumber<_Rest>}`>}${__Rest}`>
+														: EvaluationFailed
+													: EvaluationFailed
+												: EvaluationFailed
+											: EvaluationFailed
+										: T extends `${infer TResult extends number}`
+											? TResult
+											: EvaluationFailed;
 
 /**
  * Type-safe evaluation of mathematical expressions represented as string literals.
@@ -141,10 +259,11 @@ declare type Evaluate<T extends string> =
  * import type { Num } from "@dulysse1/ts-helper";
  * // good syntaxe
  * type A = Num.Eval<"3*(4+1) - 1">; // 14
+ * type P = Num.Eval<"2**3">; // 8
  * // bad syntaxe
  * type B = Num.Eval<"2dzjedkz">; // unknown
  * // value too big
- * type B = Num.Eval<"476+382838">; // number
+ * type C = Num.Eval<"476+382838">; // number
  * ```
  * ---------------------------
  * Do you have any questions about `Eval` usage ?
@@ -156,5 +275,11 @@ declare type Evaluate<T extends string> =
  */
 export declare type Eval<T extends string> =
 	CheckCharacters<T> extends true
-		? Evaluate<ReplaceAll<T, " ", "">>
+		? HasBalancedParentheses<Normalize<T>> extends true
+			? HasEmptyParentheses<Normalize<T>> extends true
+				? EvaluationFailed
+				: HasInvalidOperatorPair<Normalize<T>> extends true
+					? EvaluationFailed
+					: Evaluate<Normalize<T>>
+			: EvaluationFailed
 		: EvaluationFailed;
