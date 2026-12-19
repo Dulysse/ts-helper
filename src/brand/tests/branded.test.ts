@@ -31,8 +31,39 @@ it("type tests pass for this module", () => {
 			typeof Test.Out.PASS
 		>(),
 		Test.It<
+			Branded<string, "password", { strength: "strong" }>,
+			string & { [$brand]: { password: { strength: "strong" } } },
+			typeof Test.Out.PASS
+		>(),
+		Test.It<
 			IsBranded<Branded<string, "password">, "password">,
 			true,
+			typeof Test.Out.PASS
+		>(),
+		Test.It<
+			IsBranded<
+				Branded<string, "password", { strength: "strong" }>,
+				"password"
+			>,
+			true,
+			typeof Test.Out.PASS
+		>(),
+		Test.It<
+			IsBranded<
+				Branded<string, "password", { strength: "strong" }>,
+				"password",
+				{ strength: "strong" }
+			>,
+			true,
+			typeof Test.Out.PASS
+		>(),
+		Test.It<
+			IsBranded<
+				Branded<string, "password", { strength: "strong" }>,
+				"password",
+				{ strength: "weak" }
+			>,
+			false,
 			typeof Test.Out.PASS
 		>(),
 		Test.It<IsBranded<string, "password">, false, typeof Test.Out.PASS>(),

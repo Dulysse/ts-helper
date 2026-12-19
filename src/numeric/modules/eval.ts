@@ -11,18 +11,29 @@ import type { ReplaceAll, Reversed } from "@/string";
 import type { ToArray } from "@/union";
 import type { Digit } from "@/string/utils";
 
-declare type PriorityOperator = "**" | "*" | "/";
-declare type AdditiveOperator = "+" | "-";
+declare type PowerOperator = "**";
+declare type MultiplyOperator = "*";
+declare type DivideOperator = "/";
+declare type AddOperator = "+";
+declare type SubtractOperator = "-";
+declare type FactorialOperator = "!";
+
+declare type PriorityOperator =
+	| PowerOperator
+	| MultiplyOperator
+	| DivideOperator;
+declare type AdditiveOperator = AddOperator | SubtractOperator;
+
 declare type Operator = PriorityOperator | AdditiveOperator;
 declare type Calculation = `${number}${Operator}${number}`;
 declare type EvaluationFailed = unknown;
 declare type AllowedEvaluateChar =
 	| Digit
 	| Operator
+	| FactorialOperator
 	| "("
 	| ")"
 	| " "
-	| "!"
 	| ".";
 
 declare type IsAllowedCharacter<C extends string> =
@@ -39,7 +50,7 @@ declare type NormalizeUnaryPlus<
 	T extends string,
 	Previous extends string = "",
 > = T extends `${infer First}${infer Rest}`
-	? First extends "+"
+	? First extends AddOperator
 		? Previous extends PriorityOperator
 			? Rest extends `${infer Next}${infer _Tail}`
 				? Next extends Operator
@@ -73,8 +84,8 @@ declare type HasInvalidOperatorPair<T extends string> =
 		? First extends Operator
 			? Rest extends `${infer Next}${infer Tail}`
 				? Next extends Operator
-					? First extends "*"
-						? Next extends "*"
+					? First extends MultiplyOperator
+						? Next extends MultiplyOperator
 							? Tail extends `${infer Following}${infer _After}`
 								? Following extends PriorityOperator
 									? true
@@ -107,7 +118,7 @@ declare type Normalize<T extends string> = NormalizeUnaryPlus<
 
 declare type PickFirstNumber<T extends string> =
 	T extends `${infer Char}${infer Tail}`
-		? Char extends "-"
+		? Char extends SubtractOperator
 			? `-${ExtractNumber<Tail>}`
 			: Char extends Operator
 				? PickFirstNumber<Tail>
@@ -154,9 +165,9 @@ declare type Super<T> = SuperElement<Satisfy<ToArray<T>, string[]>>;
 declare type SplitLastPower<
 	T extends string,
 	Prefix extends string = "",
-> = T extends `${infer Head}**${infer Tail}`
-	? Tail extends `${string}**${string}`
-		? SplitLastPower<Tail, `${Prefix}${Head}**`>
+> = T extends `${infer Head}${PowerOperator}${infer Tail}`
+	? Tail extends `${string}${PowerOperator}${string}`
+		? SplitLastPower<Tail, `${Prefix}${Head}${PowerOperator}`>
 		: [`${Prefix}${Head}`, Tail]
 	: never;
 
@@ -172,28 +183,28 @@ declare type RemoveLastNumber<T extends string> = Reversed<
 >;
 
 declare type Calculate<T extends string> =
-	T extends `${infer Head extends number}**${infer Tail extends number}`
+	T extends `${infer Head extends number}${PowerOperator}${infer Tail extends number}`
 		? Power<Head, Tail>
-		: T extends `${infer Head extends number}*${infer Tail extends number}`
+		: T extends `${infer Head extends number}${MultiplyOperator}${infer Tail extends number}`
 			? Multiply<Head, Tail>
-			: T extends `${infer Head extends number}/${infer Tail extends number}`
+			: T extends `${infer Head extends number}${DivideOperator}${infer Tail extends number}`
 				? Divide<Head, Tail>
-				: T extends `${infer Head extends number}+${infer Tail extends number}`
+				: T extends `${infer Head extends number}${AddOperator}${infer Tail extends number}`
 					? Add<Head, Tail>
-					: T extends `${infer Head extends number}-${infer Tail extends number}`
+					: T extends `${infer Head extends number}${SubtractOperator}${infer Tail extends number}`
 						? Subtract<Head, Tail>
 						: number;
 
 declare type Evaluate<T extends string> =
 	T extends `${infer Head}(${infer Priority})${infer Tail}` // Check priority calculation
-		? Evaluate<`${Head extends `${string}${Operator}` | "" ? Head : `${Head}*`}${Satisfy<Evaluate<Priority>, number>}${Tail extends `${Operator}${string}` | "" ? Tail : `*${Tail}`}`>
-		: T extends `${infer Head}!${infer Tail}` // Check factiorial calculation
+		? Evaluate<`${Head extends `${string}${Operator}` | "" ? Head : `${Head}${MultiplyOperator}`}${Satisfy<Evaluate<Priority>, number>}${Tail extends `${Operator}${string}` | "" ? Tail : `${MultiplyOperator}${Tail}`}`>
+		: T extends `${infer Head}${FactorialOperator}${infer Tail}` // Check factiorial calculation
 			? Head extends `${infer _Head}${PickLastNumber<Head>}`
 				? PickLastNumber<Head> extends `${infer N extends number}`
 					? Evaluate<`${_Head}${Factorial<N>}${Tail}`>
 					: EvaluationFailed
 				: EvaluationFailed
-			: T extends `${string}**${string}`
+			: T extends `${string}${PowerOperator}${string}`
 				? SplitLastPower<T> extends [
 						infer Head extends string,
 						infer Tail extends string,

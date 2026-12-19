@@ -8,6 +8,7 @@ import type { Through } from "./modules/through";
 import type { Has } from "./modules/has";
 import type { OneOf } from "./modules/oneOf";
 import type { MaybePromise } from "./modules/maybePromise";
+import type { Nullish } from "./modules/nullish";
 
 /**
  * #### ✨ List of `ts-helper` union types ✨:
@@ -21,6 +22,7 @@ import type { MaybePromise } from "./modules/maybePromise";
  * - `Has`
  * - `OneOf`
  * - `MaybePromise`
+ * - `Nullish`
  * ---------------------------
  * Do you have any ideas or recommendations for improvement?
  * #### Contact me!
@@ -41,6 +43,7 @@ export declare namespace Union {
 		Has,
 		OneOf,
 		MaybePromise,
+		Nullish,
 	};
 }
 
@@ -55,4 +58,5 @@ export {
 	Has,
 	OneOf,
 	MaybePromise,
+	Nullish,
 };

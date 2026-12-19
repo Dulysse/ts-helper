@@ -5,6 +5,7 @@ import type { $brand } from "@/brand/modules/symbol";
  *
  * @template T The type to check the symbol.
  * @template Brand The brand symbol to retreive into the type.
+ * @template Value The associated type value to check. Defaults to any value.
  *
  * @example
  * ```tsx
@@ -23,9 +24,13 @@ import type { $brand } from "@/brand/modules/symbol";
  *  | [my github](https://github.com/Dulysse)
  *  | [my LinkedIn](https://www.linkedin.com/in/ulysse-dupont)
  */
-export declare type IsBranded<T, Brand extends PropertyKey> = T extends {
+export declare type IsBranded<
+	T,
+	Brand extends PropertyKey,
+	Value = unknown,
+> = T extends {
 	[$brand]: {
-		[key in Brand]: true;
+		[key in Brand]: Value;
 	};
 }
 	? true
